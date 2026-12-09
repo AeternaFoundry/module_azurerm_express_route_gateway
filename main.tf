@@ -8,5 +8,15 @@ resource "azurerm_express_route_gateway" "express_route_gateways" {
   virtual_hub_id                = each.value.virtual_hub_id
   allow_non_virtual_wan_traffic = each.value.allow_non_virtual_wan_traffic
   tags                          = each.value.tags
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 

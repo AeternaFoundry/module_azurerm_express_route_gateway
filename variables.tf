@@ -10,6 +10,11 @@ Required:
 Optional:
     - allow_non_virtual_wan_traffic
     - tags
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -20,6 +25,12 @@ EOT
     virtual_hub_id                = string
     allow_non_virtual_wan_traffic = optional(bool)
     tags                          = optional(map(string))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
